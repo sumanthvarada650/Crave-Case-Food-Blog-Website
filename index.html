@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Recipes | CraveCase</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #f97316;
+            --primary-dark: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 0.75rem 0;
+        }
+
+        .navbar.is-fixed-top {
+            position: fixed;
+            width: calc(100% - 50px);
+            top: 0;
+            left: 50px;
+            z-index: 100;
+        }
+
+        .navbar .navbar-item {
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar .navbar-item:hover {
+            color: var(--primary-orange);
+            background-color: transparent;
+        }
+
+        .top-menu {
+            background-color: var(--primary-orange);
+            padding: 8px 0;
+        }
+
+        .top-menu .navbar-item {
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .search-form input {
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+        }
+
+        .search-form .button {
+            background-color: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: #fff;
+        }
+
+        .search-form .button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .section {
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(249, 115, 22, 0.3);
+        }
+
+        .recipe-card:hover .recipe-image {
+            transform: scale(1.1);
+        }
+
+        .recipe-card:hover .recipe-info h3 {
+            color: #f97316;
+        }
+
+        .recipe-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #eee;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-info {
+            padding: 1rem;
+        }
+
+        .recipe-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .recipe-info h3 a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .recipe-info h3 a:hover {
+            color: var(--primary-orange);
+        }
+
+        .intro-section {
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .intro-section .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .subscribe-section {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-dark));
+            color: #fff;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .subscribe-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subscribe-section p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .subscribe-section .input {
+            border: none;
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+        }
+
+        .subscribe-section .button {
+            background-color: #333;
+            border-color: #333;
+            color: #fff;
+        }
+
+        .subscribe-section .button:hover {
+            background-color: #000;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .category-item:hover {
+            background: var(--primary-orange);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .category-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-orange);
+        }
+
+        .category-item:hover .icon {
+            color: #fff;
+        }
+
+        .category-item .category-title {
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .social-item:hover {
+            background: var(--primary-orange);
+            color: #fff;
+        }
+
+        .social-item img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .social-item span {
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-cuisines {
+            margin: 2rem 0;
+        }
+
+        .footer-cuisines a {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .back-to-top:hover {
+            color: var(--primary-orange);
+        }
+
+        .search-bar-section {
+            background-color: #f9f9f9;
+        }
+
+        .featured-section {
+            background-color: #f9f9f9;
+        }
+
+        .featured-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .featured-section li {
+            margin-bottom: 2rem;
+        }
+
+        .featured-section li p {
+            margin-top: 0.5rem;
+        }
+
+        .featured-section li a {
+            color: var(--primary-orange);
+        }
+
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+        }
+
+        .navbar.is-fixed-top {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .navbar-item {
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar .navbar-item:hover {
+            color: var(--primary-orange);
+            background-color: transparent;
+        }
+
+        .logo-img {
+            max-height: 150px;
+            height: auto;
+            width: auto;
+            filter: brightness(1.2);
+        }
+
+        .brand-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-left: 12px;
+            letter-spacing: 1px;
+        }
+
+        .brand-text .crave {
+            color: #ff6b6b;
+        }
+
+        .brand-text .case {
+            color: #4ecdc4;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .brand-text {
+                font-size: 1.5rem;
+            }
+            
+            .logo-img {
+                max-height: 50px;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            
+            .recipe-image {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a name="pagetop"></a>
+
+    <!-- Navigation -->
+    <nav class="navbar is-fixed-top" style="
+        background: linear-gradient(rgba(20, 70, 20, 0.85), rgba(30, 90, 30, 0.8)), url('images/mainquotebg.jpg');
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        padding: 10px 30px;
+        min-height: 80px;
+        display: flex;
+        align-items: center;
+    ">
+        <!-- Sidebar Toggle inside Nav -->
+        <div class="sidebar-toggle" onclick="toggleSidebar()" style="cursor: pointer; width: 45px; height: 45px; background: transparent; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; transition: all 0.3s ease;">
+            <span style="width: 25px; height: 3px; background: #fff; border-radius: 2px; transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0,0,0,0.3);"></span>
+            <span style="width: 25px; height: 3px; background: #fff; border-radius: 2px; transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0,0,0,0.3);"></span>
+            <span style="width: 25px; height: 3px; background: #fff; border-radius: 2px; transition: all 0.3s ease; box-shadow: 0 0 5px rgba(0,0,0,0.3);"></span>
+        </div>
+        <div class="navbar-brand">
+            <a class="navbar-item brand-container" href="index.html" style="display: flex; align-items: center; gap: 0;">
+                <div style="display: flex; align-items: center; height: 45px;">
+                    <div style="background: linear-gradient(135deg, #228B22 0%, #32CD32 100%); padding: 6px 15px; height: 100%; display: flex; align-items: center; border-radius: 6px 0 0 6px;">
+                        <span style="font-size: 20px; font-weight: 800; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 1px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">CRAVE</span>
+                    </div>
+                    <div style="background: #fff; padding: 6px 15px; height: 100%; display: flex; align-items: center; border-radius: 0 6px 6px 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">
+                        <span style="font-size: 20px; font-weight: 800; color: #228B22; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: 1px;">CASE</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="navbar-menu">
+            <a class="navbar-item" href="#trending-recipes" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Home</a>
+            <a class="navbar-item" href="#trending-recipes" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Recipes</a>
+            <a class="navbar-item" href="#subscribe" style="color: #fff; font-weight: 600; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">Subscribe</a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebarMenu" class="sidebar-menu" style="
+        position: fixed;
+        top: 0;
+        left: -320px;
+        width: 300px;
+        height: 100vh;
+        background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        z-index: 1002;
+        transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        padding: 80px 30px 30px 30px;
+        box-shadow: 5px 0 30px rgba(0,0,0,0.5);
+        overflow-y: auto;
+    ">
+        <div style="position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 24px; color: #fff;" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </div>
+        <h3 style="color: #fff; font-size: 1.5rem; margin-bottom: 30px; text-align: center; border-bottom: 2px solid #f97316; padding-bottom: 15px;">
+            <i class="fas fa-utensils" style="color: #f97316; margin-right: 10px;"></i>Menu
+        </h3>
+        <a href="#trending-recipes" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-fire" style="width: 30px; color: #ff6b6b;"></i> Trending Recipes
+        </a>
+        <a href="#popular-recipes" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-star" style="width: 30px; color: #ffd93d;"></i> Popular Recipes
+        </a>
+        <a href="#explore-categories" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-compass" style="width: 30px; color: #4ecdc4;"></i> Explore Categories
+        </a>
+        <a href="#north-indian" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-pepper-hot" style="width: 30px; color: #ff6b6b;"></i> North Indian
+        </a>
+        <a href="#south-indian" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-bowl-food" style="width: 30px; color: #6bcb77;"></i> South Indian
+        </a>
+        <a href="#curries" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-pot-food" style="width: 30px; color: #ffd93d;"></i> Curries
+        </a>
+        <a href="#subscribe" onclick="toggleSidebar()" style="
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        " onmouseover="this.style.background='linear-gradient(135deg, #ff6b6b, #f97316)'; this.style.transform='translateX(10px)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateX(0)'">
+            <i class="fas fa-envelope" style="width: 30px; color: #f97316;"></i> Subscribe
+        </a>
+    </div>
+    
+    <!-- Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    "></div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.style.left === '-320px' || sidebar.style.left === '') {
+                sidebar.style.left = '0';
+                overlay.style.opacity = '1';
+                overlay.style.visibility = 'visible';
+            } else {
+                sidebar.style.left = '-320px';
+                overlay.style.opacity = '0';
+                overlay.style.visibility = 'hidden';
+            }
+        }
+    </script>
+
+    <!-- Food Quotes Section -->
+    <section class="food-quotes-section" style="
+        background-image: url('images/mainquotebg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 120px 30px 5rem 30px;
+        position: relative;
+        overflow: hidden;
+    ">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(20, 70, 20, 0.8) 0%, rgba(30, 90, 30, 0.75) 50%, rgba(20, 70, 20, 0.8) 100%);"></div>
+
+        <div class="container" style="max-width: 100%; padding: 0 30px;">
+            <div class="columns is-vcentered" style="position: relative; z-index: 2;">
+                <div class="column is-8">
+                    <div class="quote-container">
+                        <div style="font-size: 3rem; color: #f97316; margin-bottom: 1rem;">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <h2 style="font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1.6; margin-bottom: 1rem; font-style: italic; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                            "Food is not just fuel, it's information. It talks to your DNA and tells it what to do."
+                        </h2>
+                        
+                        <div style="display: flex; justify-content: flex-start; gap: 4rem; margin-top: 2rem; flex-wrap: wrap; align-items: flex-start;">
+                            <div style="text-align: center; min-width: 150px;">
+                                <div style="margin-bottom: 0.5rem;">
+                                    <img src="images/logo1.jpg" alt="Logo 1" style="width: 90px; height: 90px; object-fit: contain;">
+                                </div>
+                                <p style="color: #fff; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">"People who love to eat are always the best people."</p>
+                            </div>
+                            <div style="text-align: center; min-width: 150px;">
+                                <div style="margin-bottom: 0.5rem;">
+                                    <img src="images/logo2.jpg" alt="Logo 2" style="width: 90px; height: 90px; object-fit: contain;">
+                                </div>
+                                <p style="color: #fff; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">"There's no love more sincere than the love for food."</p>
+                            </div>
+                            <div style="text-align: center; min-width: 150px;">
+                                <div style="margin-bottom: 0.5rem;">
+                                    <img src="images/logo3.jpg" alt="Logo 3" style="width: 90px; height: 90px; object-fit: contain;">
+                                </div>
+                                <p style="color: #fff; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">"Life is uncertain. Eat dessert first."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4 has-text-centered">
+                    <!-- Innovative Explore Button -->
+                    <a href="#trending-recipes" class="explore-btn" style="
+                        display: inline-block;
+                        padding: 12px 30px;
+                        font-size: 1rem;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        letter-spacing: 2px;
+                        color: #fff;
+                        background: linear-gradient(45deg, #ff6b6b, #f97316, #ff6b6b);
+                        background-size: 200% 200%;
+                        border: none;
+                        border-radius: 50px;
+                        cursor: pointer;
+                        text-decoration: none;
+                        position: relative;
+                        overflow: hidden;
+                        box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+                        transition: all 0.4s ease;
+                    ">
+                        <span style="position: relative; z-index: 2;">
+                            <i class="fas fa-compass" style="margin-right: 8px;"></i> Explore
+                        </span>
+                        <span style="
+                            position: absolute;
+                            top: 0;
+                            left: -100%;
+                            width: 100%;
+                            height: 100%;
+                            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+                            transition: left 0.5s ease;
+                            z-index: 1;
+                        "></span>
+                    </a>
+                    <style>
+                        .explore-btn:hover {
+                            background-position: 100% 100%;
+                            transform: translateY(-3px) scale(1.05);
+                            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.6);
+                        }
+                        .explore-btn:hover span:last-child {
+                            left: 100%;
+                        }
+                    </style>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Recipes -->
+    <section id="trending-recipes" class="section trending-recipes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trending Recipes</h2>
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=crab-curry'">
+                        <div class="recipe-image" style="background-image: url('images/85a1eb81d.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=crab-curry">Andhra Style Peethala Iguru Recipe | Spicy Crab Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=anchovy-curry'">
+                        <div class="recipe-image" style="background-image: url('images/8c23420a0.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=anchovy-curry">Andhra-Style Dried Anchovy Curry with Raw Mango</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=coconut-chutney'">
+                        <div class="recipe-image" style="background-image: url('images/3f91ca704.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=coconut-chutney">Tirumala Tirupati Annadanam Temple Special Coconut Chutney</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=ivy-gourd-curry'">
+                        <div class="recipe-image" style="background-image: url('images/bc52b692a.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=ivy-gourd-curry">Ivy Gourd Chana Dal Curry | Dondakaya Senagapappu Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=ridge-gourd-curry'">
+                        <div class="recipe-image" style="background-image: url('images/3d0fdc9fa.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=ridge-gourd-curry">Ridge Gourd in Almond Milk Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-one-third-tablet is-half-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=sweet-corn-curry'">
+                        <div class="recipe-image" style="background-image: url('images/c9103f924.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=sweet-corn-curry">Munakkada Sweet Corn Coconut Milk Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section id="subscribe" class="subscribe-section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-6">
+                    <h3>Want CraveCase recipes in your inbox?</h3>
+                    <p>Subscribe with your email address and we will send new recipes as they are published.</p>
+                    <form>
+                        <div class="field has-addons">
+                            <div class="control is-expanded">
+                                <input type="email" class="input" placeholder="Enter email address here" required>
+                            </div>
+                            <div class="control">
+                                <button type="submit" class="button">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.8;">We DON'T share your data with anyone. <a href="#" style="color: #fff; text-decoration: underline;">Privacy Policy</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Recipes -->
+    <section id="popular-recipes" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Recipes</h2>
+                <img src="images/5stars.svg" alt="5 stars" style="height: 20px;">
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-3-desktop is-6-tablet">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=onion-bonda'">
+                        <div class="recipe-image" style="background-image: url('images/def2a5575.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=onion-bonda">Tea Shop Style Onion Bonda | Onion Bonda Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-6-tablet">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=ragi-ambali'">
+                        <div class="recipe-image" style="background-image: url('images/cbbf89e6e.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=ragi-ambali">Nutritious Ragi Ambali | Finger Millet Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-6-tablet">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/3586dcf7a.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Chatpata Desi Style Watermelon Slush</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-6-tablet">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/b2aa006bd.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Andhra-Style Raw Mango Prawns Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="section search-bar-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Search for Recipes</h2>
+            </div>
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="search-form">
+                        <form>
+                            <div class="field has-addons">
+                                <div class="control is-expanded">
+                                    <input type="text" class="input is-medium" placeholder="Search by Ingredients, Cuisine, Category, Diet." required>
+                                </div>
+                                <div class="control">
+                                    <button type="submit" class="button is-medium is-orange">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Categories -->
+    <section id="explore-categories" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Recipes</h2>
+            </div>
+            <div class="categories">
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-egg"></i></span>
+                    <span class="category-title">Breakfast Recipes</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-utensils"></i></span>
+                    <span class="category-title">Curries</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-bowl-rice"></i></span>
+                    <span class="category-title">Flavored Rice</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-cookie-bite"></i></span>
+                    <span class="category-title">Sweets</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-bacon"></i></span>
+                    <span class="category-title">Snacks</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-pray"></i></span>
+                    <span class="category-title">Prasadam</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-drumstick-bite"></i></span>
+                    <span class="category-title">Starters</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-martini-glass"></i></span>
+                    <span class="category-title">Desserts & Drinks</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-birthday-cake"></i></span>
+                    <span class="category-title">Baking</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-leaf"></i></span>
+                    <span class="category-title">Pickles & Chutneys</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-sun"></i></span>
+                    <span class="category-title">Summer Recipes</span>
+                </a>
+                <a href="#" class="category-item">
+                    <span class="icon"><i class="fas fa-egg"></i></span>
+                    <span class="category-title">Egg Recipes</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- North Indian Recipes -->
+    <section id="north-indian" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>North Indian Recipes</h2>
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=paneer-butter-masala'">
+                        <div class="recipe-image" style="background-image: url('images/62aee3608.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=paneer-butter-masala">Paneer Butter Masala</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=butter-chicken'">
+                        <div class="recipe-image" style="background-image: url('images/ad23c97ee.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=butter-chicken">Butter Chicken Recipe | Murgh Makhani</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <div class="recipe-image" style="background-image: url('images/ad23c97ee.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=butter-chicken">Butter Chicken Recipe | Murgh Makhani</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- South Indian Recipes -->
+    <section id="south-indian" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>South Indian Recipes</h2>
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/bc52b692a.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Ivy Gourd Chana Dal Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/c9103f924.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Munakkada Sweet Corn Coconut Milk Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/cbbf89e6e.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Nutritious Ragi Ambali | Finger Millet Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/d4a9d8409.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Crunchy Kanda Karam Podi Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/aee0963bb.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Coconut Ven Pongal Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/912551ed8.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">South Indian Style Mutton Dum Biryani</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/16cae86dd.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Bitter Gourd Cashew Fry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/09ee5d31c.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Bendakaya Sambar | Bhindi Sambar Recipe</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curries Recipes -->
+    <section id="curries" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Curries Recipes</h2>
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/8a09fd88e.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Okra Buttermilk Stew / Kadhi</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/2740cf870.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Kaju Mushroom Masala</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card" onclick="window.location.href='recipe.html?recipe=paneer-butter-masala'">
+                        <div class="recipe-image" style="background-image: url('images/62aee3608.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="recipe.html?recipe=paneer-butter-masala">Paneer Butter Masala</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/10fa98a9a.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Bhindi do Pyaza | Okra Onion Curry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/6699ae11f.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Chettinad Spicy Crispy Potato Fry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/55ec0ccd0.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Vangi Bath Curry | Brinjal Fry</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/60d73f4db.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Chilli Paneer Gravy</a></h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3-desktop is-4-tablet is-6-mobile">
+                    <div class="recipe-card">
+                        <div class="recipe-image" style="background-image: url('images/651e0d381.jpg');"></div>
+                        <div class="recipe-info">
+                            <h3><a href="#">Dhaba style Spicy Okra | Bhindi Masala</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links -->
+    <section class="section featured-section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-6">
+                    <div class="section-title is-small is-primary">
+                        <h2>Join our Family</h2>
+                    </div>
+                    <div class="social-links" style="flex-direction: row; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://youtube.com" target="_blank" class="social-item">
+                            <i class="fab fa-youtube" style="font-size: 1.5rem; width: 30px;"></i>
+                            <span>3M+</span>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="social-item">
+                            <i class="fab fa-facebook" style="font-size: 1.5rem; width: 30px;"></i>
+                            <span>350K+</span>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-item">
+                            <i class="fab fa-instagram" style="font-size: 1.5rem; width: 30px;"></i>
+                            <span>143K+</span>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-item">
+                            <i class="fab fa-twitter" style="font-size: 1.5rem; width: 30px;"></i>
+                            <span>700+</span>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" class="social-item">
+                            <i class="fab fa-pinterest" style="font-size: 1.5rem; width: 30px;"></i>
+                            <span>9.8K+</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#pagetop" class="back-to-top">
+                <i class="fas fa-chevron-up"></i>
+                <span>Back to Top</span>
+            </a>
+            <p class="slogan">Bringing you the best and soul touched recipes to your Home</p>
+            
+            <div class="footer-cuisines">
+                <a href="#">South Indian</a>
+                <a href="#">North Indian</a>
+                <a href="#">Mughlai</a>
+                <a href="#">Telangana</a>
+                <a href="#">Andhra Pradesh</a>
+                <a href="#">Chinese</a>
+                <a href="#">Punjabi</a>
+                <a href="#">Indian</a>
+                <a href="#">Karnataka</a>
+                <a href="#">Tamilnadu</a>
+                <a href="#">Italian</a>
+                <a href="#">Kerala</a>
+                <a href="#">Hyderabad</a>
+                <a href="#">Gujarati</a>
+                <a href="#">Bengali</a>
+                <a href="#">Maharashtra</a>
+            </div>
+
+            <div class="footer-menu" style="margin-bottom: 1rem;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Get in touch</a>
+            </div>
+
+            <p class="copyright">Copyright &copy; 2026 CraveCase.</p>
+            <p class="siteby">Designed & Developed</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            if (navbarBurgers.length > 0) {
+                navbarBurgers.forEach(function(el) {
+                    el.addEventListener('click', function() {
+                        el.classList.toggle('is-active');
+                        document.querySelector('.navbar-menu').classList.toggle('is-active');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

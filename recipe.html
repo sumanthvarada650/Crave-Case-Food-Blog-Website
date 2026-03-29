@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="recipe-title">Recipe | CraveCase</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-orange: #f97316;
+            --primary-dark: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+        }
+
+        .navbar.is-fixed-top {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-img {
+            max-height: 60px;
+            filter: brightness(1.6);
+        }
+
+        .brand-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-left: 12px;
+            letter-spacing: 1px;
+        }
+
+        .brand-text .crave {
+            color: #ff6b6b;
+        }
+
+        .brand-text .case {
+            color: #4ecdc4;
+        }
+
+        .recipe-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 20px 80px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .recipe-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .recipe-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 25px;
+        }
+
+        .recipe-content {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #f97316;
+            display: inline-block;
+        }
+
+        .ingredients-list {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .ingredients-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredients-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+        }
+
+        .ingredients-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ingredients-list li i {
+            color: #f97316;
+            font-size: 0.9rem;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step-counter;
+        }
+
+        .instructions-list li {
+            position: relative;
+            padding: 20px 20px 20px 70px;
+            margin-bottom: 1rem;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .instructions-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 25px rgba(249, 115, 22, 0.15);
+        }
+
+        .instructions-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b6b, #f97316);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #fff5f5, #fff);
+            border-left: 5px solid #f97316;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tips-section h4 {
+            color: #f97316;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff6b6b, #f97316);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        footer a:hover {
+            color: #f97316;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .recipe-meta {
+                gap: 1rem;
+            }
+            
+            .instructions-list li {
+                padding: 60px 15px 15px 15px;
+            }
+            
+            .instructions-list li::before {
+                left: 15px;
+                top: 10px;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-fixed-top">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <img src="logo.png" alt="CraveCase" class="logo-img">
+                    <span class="brand-text">
+                        <span class="crave">Crave</span><span class="case">Case</span>
+                    </span>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" onclick="document.querySelector('.navbar-menu').classList.toggle('is-active');">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div class="navbar-menu">
+                <a class="navbar-item" href="index.html">Home</a>
+                <a class="navbar-item" href="index.html#trending-recipes">Recipes</a>
+                <a class="navbar-item" href="index.html#subscribe">Subscribe</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Recipe Hero -->
+    <div class="recipe-hero" id="hero">
+        <div class="container">
+            <h1 id="recipe-name">Loading Recipe...</h1>
+            <div class="recipe-meta">
+                <span><i class="fas fa-clock"></i> <span id="prep-time">30 mins</span></span>
+                <span><i class="fas fa-fire"></i> <span id="spice-level">Medium</span></span>
+                <span><i class="fas fa-users"></i> <span id="servings">4 servings</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Content -->
+    <div class="recipe-content">
+        <div class="container">
+            <a href="index.html#trending-recipes" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Recipes
+            </a>
+
+            <div class="columns">
+                <div class="column is-4">
+                    <div class="ingredients-list">
+                        <h3 class="section-title">Ingredients</h3>
+                        <ul id="ingredients-list">
+                            <li><i class="fas fa-check-circle"></i> Loading ingredients...</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="column is-8">
+                    <h3 class="section-title">Instructions</h3>
+                    <ol class="instructions-list" id="instructions-list">
+                        <li>Loading instructions...</li>
+                    </ol>
+
+                    <div class="tips-section">
+                        <h4><i class="fas fa-lightbulb"></i> Chef's Tips</h4>
+                        <p id="tips">Loading tips...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-menu" style="margin-bottom: 1rem;">
+                <a href="index.html">Home</a>
+                <a href="index.html#trending-recipes">Recipes</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <p class="copyright">Copyright &copy; 2024 CraveCase.</p>
+        </div>
+    </footer>
+
+    <script>
+        const recipes = {
+            'crab-curry': {
+                name: 'Andhra Style Peethala Iguru Recipe | Spicy Crab Curry',
+                image: 'images/85a1eb81d.jpg',
+                prepTime: '45 mins',
+                spiceLevel: 'Spicy',
+                servings: '4 servings',
+                ingredients: [
+                    '500g Crab, cleaned and cut into pieces',
+                    '2 Onions, finely chopped',
+                    '3 Tomatoes, chopped',
+                    '2 Green chilies, slit',
+                    '1 tbsp Ginger-garlic paste',
+                    '2 tbsp Red chili powder',
+                    '1 tbsp Coriander powder',
+                    '1/2 tsp Turmeric powder',
+                    '1 tsp Cumin seeds',
+                    '2 Dry red chilies',
+                    'Curry leaves',
+                    'Salt to taste',
+                    '2 tbsp Oil',
+                    'Fresh coriander for garnish'
+                ],
+                instructions: [
+                    'Clean the crab pieces thoroughly and keep aside. Heat oil in a deep pan and add cumin seeds, dry red chilies, and curry leaves.',
+                    'Add chopped onions and sauté until golden brown. Then add ginger-garlic paste and cook for 2 minutes.',
+                    'Add tomatoes and cook until they become soft and mushy. Add turmeric, red chili powder, coriander powder, and salt.',
+                    'Add the crab pieces and mix well. Add 1 cup of water and bring to a boil.',
+                    'Reduce heat and simmer for 20-25 minutes until the crab is cooked and gravy thickens.',
+                    'Garnish with fresh coriander leaves and serve hot with rice or rotis.'
+                ],
+                tips: 'For best results, use fresh crab. You can adjust the spice level according to your preference. Adding a splash of lemon juice enhances the flavor.'
+            },
+            'anchovy-curry': {
+                name: 'Andhra-Style Dried Anchovy Curry with Raw Mango',
+                image: 'images/8c23420a0.jpg',
+                prepTime: '35 mins',
+                spiceLevel: 'Spicy',
+                servings: '4 servings',
+                ingredients: [
+                    '200g Dried Anchovies (Nethallu)',
+                    '1 Raw Mango, chopped',
+                    '2 Onions, sliced',
+                    '3 Green chilies',
+                    '1 tbsp Ginger-garlic paste',
+                    '2 Red chilies',
+                    '1 tsp Turmeric',
+                    '1 tbsp Coriander seeds',
+                    '1 tsp Cumin seeds',
+                    'Curry leaves',
+                    'Salt to taste',
+                    '2 tbsp Oil',
+                    'Fresh coriander'
+                ],
+                instructions: [
+                    'Soak dried anchovies in water for 15 minutes and drain. Cut into small pieces if needed.',
+                    'Heat oil in a pan, add cumin seeds, coriander seeds, and dried red chilies.',
+                    'Add sliced onions and sauté until translucent. Add ginger-garlic paste and cook.',
+                    'Add chopped raw mango, turmeric, and green chilies. Cook for 3-4 minutes.',
+                    'Add the anchovies, salt, and required water. Mix well and bring to a boil.',
+                    'Simmer for 15 minutes until the mango is soft and gravy is thick. Garnish with curry leaves and coriander.'
+                ],
+                tips: 'Soaking the dried fish removes excess salt. You can add tamarind paste for extra tanginess.'
+            },
+            'coconut-chutney': {
+                name: 'Tirumala Tirupati Annadanam Temple Special Coconut Chutney',
+                image: 'images/3f91ca704.jpg',
+                prepTime: '15 mins',
+                spiceLevel: 'Mild',
+                servings: '6 servings',
+                ingredients: [
+                    '1 cup Fresh coconut, grated',
+                    '4 Green chilies',
+                    '1 inch Ginger',
+                    '1 tsp Cumin seeds',
+                    'Salt to taste',
+                    'For Tempering:',
+                    '1 tsp Mustard seeds',
+                    '2 Dry red chilies',
+                    'Curry leaves',
+                    '1 tbsp Oil'
+                ],
+                instructions: [
+                    'Grind grated coconut, green chilies, ginger, cumin seeds, and salt into a smooth paste with little water.',
+                    'Transfer the chutney to a serving bowl.',
+                    'For tempering, heat oil in a small pan. Add mustard seeds and let them splutter.',
+                    'Add broken dry red chilies and curry leaves. Pour this tempering over the chutney.',
+                    'Serve immediately with idli, dosa, or vada.'
+                ],
+                tips: 'Use fresh coconut for best taste. Adding roasted chana dal gives a nice texture to the chutney.'
+            },
+            'ivy-gourd-curry': {
+                name: 'Ivy Gourd Chana Dal Curry | Dondakaya Senagapappu Curry',
+                image: 'images/bc52b692a.jpg',
+                prepTime: '40 mins',
+                spiceLevel: 'Medium',
+                servings: '4 servings',
+                ingredients: [
+                    '250g Ivy gourd (Dondakaya)',
+                    '1/2 cup Chana dal',
+                    '2 Onions, chopped',
+                    '2 Tomatoes, chopped',
+                    '3 Green chilies',
+                    '1 tbsp Ginger-garlic paste',
+                    '1 tsp Turmeric',
+                    '2 Red chilies',
+                    '1 tsp Coriander powder',
+                    'Salt to taste',
+                    '2 tbsp Oil',
+                    'Cumin seeds',
+                    'Curry leaves'
+                ],
+                instructions: [
+                    'Soak chana dal for 30 minutes. Cut ivy gourd into rounds or halves.',
+                    'Pressure cook chana dal until soft but not mushy. Drain excess water.',
+                    'Heat oil, add cumin seeds, then add onions and sauté. Add ginger-garlic paste.',
+                    'Add tomatoes, turmeric, red chilies, and coriander powder. Cook until tomatoes are soft.',
+                    'Add ivy gourd pieces and cook for 5 minutes. Add salt and required water.',
+                    'Add cooked chana dal and simmer for 10 minutes. Garnish with curry leaves.'
+                ],
+                tips: 'Add a pinch of garam masala for enhanced flavor. Serve hot with rice or rotis.'
+            },
+            'ridge-gourd-curry': {
+                name: 'Ridge Gourd in Almond Milk Curry',
+                image: 'images/3d0fdc9fa.jpg',
+                prepTime: '35 mins',
+                spiceLevel: 'Mild',
+                servings: '4 servings',
+                ingredients: [
+                    '300g Ridge gourd (Beerakaya)',
+                    '1 cup Almond milk',
+                    '2 Onions, sliced',
+                    '2 Tomatoes, pureed',
+                    '1 tsp Ginger-garlic paste',
+                    '1/2 tsp Turmeric',
+                    '1 tsp Cumin powder',
+                    '1 tsp Coriander powder',
+                    'Salt to taste',
+                    '2 tbsp Ghee or Oil',
+                    'Cashews for garnish'
+                ],
+                instructions: [
+                    'Peel and cut ridge gourd into cubes. Parboil them in salted water for 5 minutes.',
+                    'Heat ghee in a pan, add cumin seeds and let them splutter.',
+                    'Add sliced onions and sauté until golden. Add ginger-garlic paste.',
+                    'Add tomato puree, turmeric, coriander powder, and salt. Cook for 5 minutes.',
+                    'Add the parboiled ridge gourd pieces and mix gently.',
+                    'Pour in almond milk and simmer for 10-12 minutes until gravy thickens.',
+                    'Garnish with fried cashews and serve hot with rice or naan.'
+                ],
+                tips: 'Almond milk gives a creamy texture without using cream. You can substitute with coconut milk.'
+            },
+            'sweet-corn-curry': {
+                name: 'Munakkada Sweet Corn Coconut Milk Curry',
+                image: 'images/c9103f924.jpg',
+                prepTime: '30 mins',
+                spiceLevel: 'Medium',
+                servings: '4 servings',
+                ingredients: [
+                    '2 Corn cobs (sweet corn)',
+                    '200g Drumstick (Munakkada)',
+                    '1 cup Coconut milk',
+                    '2 Onions, chopped',
+                    '2 Tomatoes, chopped',
+                    '3 Green chilies',
+                    '1 tbsp Ginger-garlic paste',
+                    '1 tsp Turmeric',
+                    '1 tsp Coriander powder',
+                    '1 tsp Garam masala',
+                    'Salt to taste',
+                    '2 tbsp Oil',
+                    'Curry leaves'
+                ],
+                instructions: [
+                    'Cut corn kernels from the cobs. Cut drumstick into 2-inch pieces.',
+                    'Heat oil, add cumin seeds, then sauté onions until golden.',
+                    'Add ginger-garlic paste and cook for 2 minutes. Add tomatoes.',
+                    'Add turmeric, coriander powder, green chilies, and salt. Cook until tomatoes are soft.',
+                    'Add corn kernels and drumstick pieces. Mix well and cook for 5 minutes.',
+                    'Add 1 cup water and simmer for 15 minutes until vegetables are cooked.',
+                    'Add coconut milk and garam masala. Simmer for 5 more minutes. Garnish with curry leaves.'
+                ],
+                tips: 'Use fresh sweet corn for best taste. Coconut milk can be adjusted for thickness preference.'
+            },
+            'onion-bonda': {
+                name: 'Tea Shop Style Onion Bonda | Onion Bonda Recipe',
+                image: 'images/def2a5575.jpg',
+                prepTime: '30 mins',
+                spiceLevel: 'Medium',
+                servings: '4 servings',
+                ingredients: [
+                    '2 large Onions, sliced thin',
+                    '1 cup Besan (gram flour)',
+                    '2 Green chilies, chopped',
+                    '1 tsp Ginger, grated',
+                    '1 tsp Cumin seeds',
+                    'Curry leaves, chopped',
+                    '1/4 tsp Baking soda',
+                    'Salt to taste',
+                    'Oil for deep frying',
+                    'Water as needed'
+                ],
+                instructions: [
+                    'Slice onions thinly and separate the layers. Add salt and mix well. Let it sit for 10 minutes.',
+                    'In a bowl, mix besan, green chilies, ginger, cumin seeds, curry leaves, baking soda, and salt.',
+                    'Squeeze out excess water from onions and add to the besan mixture.',
+                    'Add water gradually to make a thick batter that coats the onions.',
+                    'Heat oil in a deep pan on medium flame.',
+                    'Drop spoonfuls of the mixture into hot oil and fry until golden brown and crispy.',
+                    'Serve hot with coconut chutney or ketchup.'
+                ],
+                tips: 'Make sure the oil is not too hot or the bondas will be raw inside. Squeezing onions removes excess moisture for crispier bondas.'
+            },
+            'ragi-ambali': {
+                name: 'Nutritious Ragi Ambali | Finger Millet Recipe',
+                image: 'images/cbbf89e6e.jpg',
+                prepTime: '20 mins',
+                spiceLevel: 'Mild',
+                servings: '4 servings',
+                ingredients: [
+                    '1 cup Ragi flour (finger millet)',
+                    '4 cups Water',
+                    '1/2 cup Buttermilk',
+                    '1 tsp Cumin seeds',
+                    '2 Green chilies, chopped',
+                    'Curry leaves',
+                    'Salt to taste',
+                    'For seasoning:',
+                    '1 tsp Ghee',
+                    '1 tsp Mustard seeds',
+                    'Dry red chilies'
+                ],
+                instructions: [
+                    'Mix ragi flour with 1 cup water to make a smooth paste without lumps.',
+                    'Add remaining water to a pan and bring to a boil.',
+                    'Add the ragi paste to boiling water, stirring continuously to avoid lumps.',
+                    'Cook for 10-12 minutes until the mixture thickens.',
+                    'Add buttermilk and mix well. Remove from heat.',
+                    'For tempering, heat ghee, add mustard seeds, cumin seeds, dry red chilies, and curry leaves.',
+                    'Pour the tempering over ragi ambali and serve warm.'
+                ],
+                tips: 'Ragi ambali is best consumed fresh. You can add jaggery for sweetness or have it with pickle.'
+            },
+            'paneer-butter-masala': {
+                name: 'Paneer Butter Masala | How to make Paneer Butter Masala',
+                image: 'images/62aee3608.jpg',
+                prepTime: '40 mins',
+                spiceLevel: 'Medium',
+                servings: '4 servings',
+                ingredients: [
+                    '250g Paneer, cubed',
+                    '1 cup Tomato puree',
+                    '1/2 cup Fresh cream',
+                    '2 tbsp Butter',
+                    '1 Onion, chopped',
+                    '1 tbsp Ginger-garlic paste',
+                    '1 tsp Red chili powder',
+                    '1 tsp Garam masala',
+                    '1 tsp Kasuri methi',
+                    '1 tsp Sugar',
+                    'Salt to taste',
+                    'Fresh coriander'
+                ],
+                instructions: [
+                    'Heat butter in a pan, sauté onions until golden. Add ginger-garlic paste.',
+                    'Add tomato puree and cook for 10 minutes until oil separates.',
+                    'Add red chili powder, garam masala, salt, and sugar. Mix well.',
+                    'Add cream and kasuri methi. Stir to combine.',
+                    'Add paneer cubes and cook for 5-7 minutes on low heat.',
+                    'Garnish with fresh cream and coriander. Serve hot with naan or rice.'
+                ],
+                tips: 'Use fresh paneer for best results. Adding cream at the end gives a rich, creamy texture.'
+            },
+            'butter-chicken': {
+                name: 'Butter Chicken Recipe | Murgh Makhani',
+                image: 'images/ad23c97ee.jpg',
+                prepTime: '50 mins',
+                spiceLevel: 'Medium',
+                servings: '4 servings',
+                ingredients: [
+                    '500g Chicken, marinated',
+                    '1 cup Yogurt',
+                    '2 tbsp Butter',
+                    '1 cup Tomato puree',
+                    '1/2 cup Fresh cream',
+                    '1 Onion, pureed',
+                    '1 tbsp Ginger-garlic paste',
+                    '2 tsp Red chili powder',
+                    '1 tsp Garam masala',
+                    '1 tsp Kasuri methi',
+                    '1 tbsp Honey',
+                    'Salt to taste',
+                    'Fresh coriander'
+                ],
+                instructions: [
+                    'Marinate chicken in yogurt, ginger-garlic paste, and spices for 2 hours.',
+                    'Grill or pan-fry the marinated chicken until charred. Set aside.',
+                    'In a pan, melt butter and sauté onion paste. Add tomato puree.',
+                    'Add spices and cook until oil separates. Add cream and honey.',
+                    'Add the grilled chicken pieces and simmer for 15 minutes.',
+                    'Add kasuri methi and fresh cream. Mix well.',
+                    'Garnish with coriander and serve with naan or rice.'
+                ],
+                tips: 'For smoky flavor, you can char the chicken on a direct flame before adding to the gravy.'
+            }
+        };
+
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        const recipeId = getQueryParam('recipe');
+        const recipe = recipes[recipeId];
+
+        if (recipe) {
+            document.getElementById('recipe-name').textContent = recipe.name;
+            document.getElementById('recipe-title').textContent = recipe.name + ' | CraveCase';
+            document.getElementById('hero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('${recipe.image}')`;
+            document.getElementById('prep-time').textContent = recipe.prepTime;
+            document.getElementById('spice-level').textContent = recipe.spiceLevel;
+            document.getElementById('servings').textContent = recipe.servings;
+            
+            const ingredientsList = document.getElementById('ingredients-list');
+            ingredientsList.innerHTML = recipe.ingredients.map(ing => 
+                `<li><i class="fas fa-check-circle"></i> ${ing}</li>`
+            ).join('');
+
+            const instructionsList = document.getElementById('instructions-list');
+            instructionsList.innerHTML = recipe.instructions.map(inst => 
+                `<li>${inst}</li>`
+            ).join('');
+
+            document.getElementById('tips').textContent = recipe.tips;
+        } else {
+            document.getElementById('recipe-name').textContent = 'Recipe Not Found';
+            document.getElementById('ingredients-list').innerHTML = '<li>Please select a recipe from the homepage.</li>';
+            document.getElementById('instructions-list').innerHTML = '<li>Go back to the home page and click on a recipe.</li>';
+        }
+    </script>
+</body>
+</html>
